@@ -1,0 +1,20 @@
+eyJhbGciOiJSUzI1NiIsImtpZCI6IjJEbnZZTWt4Y0ZqWEYyLWZRdHZSdlg0NWRkU0xDN1dGTkI0ZUFvTElRNncifQ.eyJhdWQiOlsiaHR0cHM6Ly9rdWJlcm5ldGVzLmRlZmF1bHQuc3ZjLmNsdXN0ZXIubG9jYWwiXSwiZXhwIjoxNzcxNTMxODUzLCJpYXQiOjE3NzE1MjgyNTMsImlzcyI6Imh0dHBzOi8va3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2FsIiwianRpIjoiM2ZlZDJiMzQtMzdkNi00ODc3LThkZGMtYjVjYzIwYjk0MWNlIiwia3ViZXJuZXRlcy5pbyI6eyJuYW1lc3BhY2UiOiJrdWJlcm5ldGVzLWRhc2hib2FyZCIsInNlcnZpY2VhY2NvdW50Ijp7Im5hbWUiOiJhZG1pbi11c2VyIiwidWlkIjoiOTg1YzAxZTgtNmM4My00N2VmLWI5MGQtOWQzYjI4NmQzYTFlIn19LCJuYmYiOjE3NzE1MjgyNTMsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDprdWJlcm5ldGVzLWRhc2hib2FyZDphZG1pbi11c2VyIn0.xiVsK7rtUSsgdxnRxMdxCmzFkS6jufwuo_iyciDoDzbw0yRW0rVfe3BPB2J-a6SUUyps6CeKYe2YMs4VxO2Vhb2jLGWP5CfiPKDg0sp5Ji-P3h_lZv4NgyKW2NLPC9oYme0Vk-Ztw3cIzsxB3TKgg7cxluH5jbQ6i1NH7RsUSeEM-S2otCMUwhlkOP8RcPkQ3bUTkRsatK--wygFm9BlB117L_rXjjy3mgZUX4g2QuAOh0ukHZpN6WgXP5G0cEVOMbs3nLE7sQTCpVJFD-xNLpq12WuMSp6keCoMHsjiFO8kNaClVpK9rQ3TA_5TCpwG6VRU4WChFl-tvO_aKLm8Tg
+
+
+NAME         TYPE                             DATA   AGE
+ecr-secret   kubernetes.io/dockerconfigjson   1      19s
+
+
+# Get AWS ECR login token
+$TOKEN = aws ecr get-login-password --region ap-south-1
+
+# Create Kubernetes secret
+kubectl create secret docker-registry ecr-secret `
+  --docker-server=765936999594.dkr.ecr.ap-south-1.amazonaws.com `
+  --docker-username=AWS `
+  --docker-password=$TOKEN
+
+
+run Command:
+
+kubectl port-forward pod/backendapp-d55f864d9-cvqgn 5000:5000 -n default

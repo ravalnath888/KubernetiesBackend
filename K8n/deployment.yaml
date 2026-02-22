@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backendapp
+  namespace: rahul
+  labels:
+    app: backend-app-deployment
+spec:
+  selector:
+    matchLabels:
+      app: backendapp
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: backendapp
+    spec:
+      containers:
+      - name: backend-main
+        image: 765936999594.dkr.ecr.ap-south-1.amazonaws.com/backendlatest:latest
+        ports:
+        - containerPort: 5000
+      imagePullSecrets:      # <--- This tells Kubernetes how to pull from ECR
+      - name: ecr-secret
